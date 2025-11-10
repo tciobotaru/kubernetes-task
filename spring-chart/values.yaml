@@ -1,0 +1,18 @@
+replicaCount: 1
+
+image:
+  repository: "tomaciobotaru12/spring-petclinic-main"
+  tag: "a35aae3"
+  pullPolicy: IfNotPresent
+
+service:
+  type: LoadBalancer
+  port: 8080
+
+ingress:
+  enabled: true
+  hosts:
+    - host: spring-petclinic.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
